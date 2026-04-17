@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى سوزان - عيد ميلاد سعيد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 90%;
+            max-width: 700px;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        h1 { color: var(--primary-color); font-size: 2.8rem; margin-bottom: 20px; }
+        p { 
+            font-size: 1.6rem; 
+            line-height: 2; 
+            color: #444; 
+            font-family: 'Amiri', serif;
+        }
+        
+        .signature {
+            font-size: 2.5rem;
+            color: #c9184a;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #ff758f; transform: scale(1.05); }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        .progress {
+            font-size: 1rem;
+            color: #888;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti { font-size: 50px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="slider-container">
+    <div class="slide active">
+        <div class="confetti">👑</div>
+        <h1>إلى سوزان</h1>
+        <p>في هذا اليوم السعيد، تبتسم الدنيا احتفالاً بميلاد روحٍ نقية تنشر الفرح في كل مكان تتواجد فيه، فكل عام وأنتِ جوهرة تزداد بريقاً مع مرور السنين.</p>
+    </div>
+
+    <div class="slide">
+        <div class="confetti">🌟</div>
+        <p>أتمنى من كل قلبي أن يكون عامكِ الجديد هذا مليئاً بالنجاحات الباهرة واللحظات التي لا تُنسى، وأن تتحقق فيه كل تلك الأحلام الكبيرة التي لطالما طمح قلبكِ إليها بكل إصرار.</p>
+    </div>
+
+    <div class="slide">
+        <div class="confetti">🌹</div>
+        <p>عسى أن تظل ضحكتكِ الصافية شمساً تضيء عتمة الأيام، وأن يحيطكِ القدر دائماً بأشخاصٍ يقدرون قيمة قلبكِ الكبير ويمنحونكِ الحب والتقدير الذي تستحقينه دائماً وأبداً.</p>
+    </div>
+
+    <div class="slide">
+        <div class="confetti">🕯️</div>
+        <p>اليوم نطفئ شموع الماضي ونشعل شموعاً جديدة لمستقبلٍ مشرقٍ يليق بكِ، فكل عام وأنتِ الأجمل، والأرقى، والأقرب إلى القلوب، وكل عام وأنتِ بخير وصحة وسعادة دائمة.</p>
+    </div>
+
+    <div class="slide">
+        <div class="confetti">💌</div>
+        <h1>بكل مودة وتقدير</h1>
+        <p class="signature">من طارق</p>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>السابق</button>
+        <span class="progress" id="progressText">1 / 5</span>
+        <button id="nextBtn" onclick="changeSlide(1)">التالي</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressText = document.getElementById('progressText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function changeSlide(direction) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide += direction;
+
+        slides[currentSlide].classList.add('active');
+        
+        progressText.innerText = `${currentSlide + 1} / ${slides.length}`;
+        
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+
+        if(currentSlide === slides.length - 1) {
+            nextBtn.innerText = "النهاية ✨";
+        } else {
+            nextBtn.innerText = "التالي";
+        }
+    }
+</script>
+
+</body>
+</html>
